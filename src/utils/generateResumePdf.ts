@@ -125,11 +125,11 @@ export function downloadResumePdf(): void {
   );
   cursorY -= 12;
   drawText(
-    `GitHub: ${PROFILE_DATA.socials.github}  |  IELTS: ${PROFILE_DATA.ielts}`,
+    `${PROFILE_DATA.socials.github}  |  ${PROFILE_DATA.websiteDisplay}  |  IELTS: ${PROFILE_DATA.ielts}`,
     marginX,
     cursorY,
     'F4',
-    8.5,
+    8.4,
     [0.32, 0.34, 0.38]
   );
   cursorY -= 10;
@@ -138,7 +138,7 @@ export function downloadResumePdf(): void {
 
   // Summary
   drawSectionHeading('Summary');
-  for (const line of wrapText(PROFILE_DATA.aboutBio, 96)) {
+  for (const line of wrapText(PROFILE_DATA.resumeSummary, 96)) {
     ensureSpace(14);
     drawText(line, marginX, cursorY, 'F1', 9.4, [0.16, 0.18, 0.22]);
     cursorY -= 13;
@@ -159,7 +159,14 @@ export function downloadResumePdf(): void {
   drawSectionHeading('Projects');
   for (const project of PROJECTS) {
     ensureSpace(64);
-    drawText(`${project.name}  (${project.period})`, marginX, cursorY, 'F2', 10.5, [0.08, 0.09, 0.12]);
+    drawText(
+      `${project.name} - ${project.role}  (${project.period})`,
+      marginX,
+      cursorY,
+      'F2',
+      10.4,
+      [0.08, 0.09, 0.12]
+    );
     cursorY -= 13;
     drawText(`Tech Stack: ${project.techStack.join(' · ')}`, marginX, cursorY, 'F4', 8.2, [0.22, 0.43, 0.65]);
     cursorY -= 12;
@@ -181,8 +188,8 @@ export function downloadResumePdf(): void {
 
   // Education & Additional
   drawSectionHeading('Education & Additional');
-  ensureSpace(44);
-  drawText('FPT University (2023 - 2026)', marginX, cursorY, 'F2', 10, [0.08, 0.09, 0.12]);
+  ensureSpace(50);
+  drawText(`FPT University (2023 - 2026)  |  GPA: ${PROFILE_DATA.gpa}`, marginX, cursorY, 'F2', 10, [0.08, 0.09, 0.12]);
   cursorY -= 13;
   drawText('Major: Information Systems', marginX, cursorY, 'F1', 9.4, [0.2, 0.22, 0.26]);
   cursorY -= 14;

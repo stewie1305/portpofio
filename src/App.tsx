@@ -145,7 +145,7 @@ export function App() {
 
   useEffect(() => {
     const defaultTitle =
-      'Nguyen Minh Hoang — Frontend Developer | React & TypeScript Portfolio';
+      'Nguyen Minh Hoang — Full-stack Developer | React, TypeScript & Node.js Portfolio';
     const url = new URL(window.location.href);
 
     if (selectedProject) {

@@ -36,9 +36,9 @@ interface SubmittedInquiry {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const PROJECT_SCOPES = [
-  'Full-Time Frontend Role',
-  'React / TypeScript Project',
-  'UI/UX Implementation',
+  'Full-stack Developer Role',
+  'Frontend (React / TypeScript)',
+  'Backend (Node.js / Express)',
   'Internship / Collaboration',
 ] as const;
 
@@ -212,9 +212,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <span className="font-display italic">conversation</span>.
                 </h3>
                 <p className="text-xs sm:text-sm text-muted leading-relaxed mt-3">
-                  Looking for a Frontend Developer skilled in React, TypeScript,
-                  Zustand, and TanStack Query? Reach out directly via email,
-                  phone, or the brief builder here.
+                  Looking for a Full-stack Developer skilled in React, TypeScript,
+                  Node.js, Express.js, and modern databases? Reach out directly
+                  via email, phone, or the brief builder here.
                 </p>
               </div>
 

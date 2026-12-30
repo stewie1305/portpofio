@@ -57,7 +57,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'expertise',
-      label: 'Jump to 03 / Capabilities & Frontend Craft',
+      label: 'Jump to 03 / Capabilities & Full-stack Craft',
       category: 'Section',
       icon: Layers,
       action: () => jumpTo('#expertise'),
@@ -180,7 +180,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
-                placeholder="Search projects (Juratifact, Ritual, True Look), stack, or actions..."
+                placeholder="Search projects (ICAMS, Evelyn Beauty, Juratifact), stack, or actions..."
                 className="w-full bg-transparent text-sm text-text-primary placeholder:text-muted focus:outline-none"
               />
               <button

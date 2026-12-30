@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({
   }, []);
 
   const marqueeText = Array.from({ length: 8 })
-    .map(() => 'FRONTEND CRAFT • REACT & TYPESCRIPT • ')
+    .map(() => 'FULL-STACK CRAFT • REACT, TS & NODE.JS • ')
     .join('');
 
   return (
@@ -78,14 +78,14 @@ export const Footer: React.FC<FooterProps> = ({
             as="p"
             className="text-xs font-mono text-muted uppercase tracking-[0.3em] mb-4"
           >
-            Open to Full-Time Frontend Developer Roles
+            {PROFILE_DATA.availability}
           </FadeInUpItem>
           <FadeInUpItem
             as="h2"
             className="text-3xl sm:text-5xl md:text-6xl font-light text-text-primary tracking-tight max-w-2xl mb-8"
           >
             Let&apos;s build your next{' '}
-            <span className="font-display italic">web interface</span> together.
+            <span className="font-display italic">scalable web app</span> together.
           </FadeInUpItem>
 
           <FadeInUpItem className="w-full flex flex-col items-center mb-12">
@@ -152,7 +152,7 @@ export const Footer: React.FC<FooterProps> = ({
                         Admit One
                       </h3>
                       <p className="text-[11px] text-zinc-400 leading-snug mt-1">
-                        Frontend Dev · React &amp; TypeScript
+                        Full-stack Dev · React, TS &amp; Node.js
                       </p>
                     </div>
 
@@ -198,10 +198,10 @@ export const Footer: React.FC<FooterProps> = ({
                     </span>
                     <div className="flex items-center justify-between gap-2 mt-1.5">
                       <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#89AACC]">
-                        Frontend Engineering Pass
+                        Full-stack Engineering Pass
                       </span>
                       <span className="font-mono text-[9px] text-zinc-400">
-                        THU DUC CITY · HCMC
+                        HO CHI MINH CITY · VN
                       </span>
                     </div>
                   </div>
@@ -292,6 +292,16 @@ export const Footer: React.FC<FooterProps> = ({
             </Magnetic>
             <Magnetic strength={0.3}>
               <a
+                href={PROFILE_DATA.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-text-primary transition-colors inline-block py-1 font-mono"
+              >
+                {PROFILE_DATA.websiteDisplay}
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.3}>
+              <a
                 href={`tel:${PROFILE_DATA.phone}`}
                 className="hover:text-text-primary transition-colors inline-block py-1 font-mono"
               >
@@ -306,7 +316,7 @@ export const Footer: React.FC<FooterProps> = ({
             className="flex flex-wrap items-center justify-center gap-3"
           >
             <span className="text-text-primary font-medium">
-              Available for Full-Time Frontend Roles
+              Available for Full-stack Developer Roles
             </span>
             <span aria-hidden="true">·</span>
             <span>

@@ -138,6 +138,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 <span>github.com/{PROFILE_DATA.handle}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
+              <a
+                href={PROFILE_DATA.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-text-primary font-mono"
+              >
+                <span>{PROFILE_DATA.websiteDisplay}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
 
             {/* Summary */}
@@ -146,7 +155,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 Summary
               </h3>
               <p className="text-sm text-muted leading-relaxed">
-                {PROFILE_DATA.aboutBio}
+                {PROFILE_DATA.resumeSummary}
               </p>
             </div>
 
@@ -184,9 +193,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                     className="rounded-2xl border border-stroke bg-bg p-5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <h4 className="text-lg font-display italic text-text-primary">
-                        {proj.name}
-                      </h4>
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <h4 className="text-lg font-display italic text-text-primary">
+                          {proj.name}
+                        </h4>
+                        <span className="font-mono text-[11px] text-muted">
+                          · {proj.role}
+                        </span>
+                      </div>
                       <span className="font-mono text-xs text-accent-ink">
                         {proj.period}
                       </span>
@@ -223,7 +237,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                       </span>
                     </p>
                     <p className="text-xs text-muted mt-0.5">
-                      Major: Information Systems
+                      Major: Information Systems · GPA: {PROFILE_DATA.gpa}
                     </p>
                   </div>
                 </div>

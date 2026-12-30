@@ -31,60 +31,60 @@ const CAPABILITIES: CapabilityItem[] = [
     italicWord: 'TypeScript',
     tag: 'React.js · TypeScript · ES6+ · Vite · React Router',
     summary:
-      'Building clean, maintainable single-page web applications with component-based architecture, strict TypeScript interfaces, and smooth multi-route user journeys.',
+      'Building responsive, maintainable web applications with component-based architecture, role-based dashboards, and seamless multi-route workflows.',
     deliverables: [
-      'Component-based design & reusable UI patterns',
-      'Type-safe React + TypeScript architecture',
-      'Client routing with React Router & Vite',
-      'Clean Git workflows & collaborative handoff',
+      'Component-based architecture & reusable UI',
+      'Role-based dashboards & meeting workflows',
+      'Transcript search, voice verification & PDF export',
+      'Clean Git workflows & team collaboration',
     ],
-    featuredProjectId: 'true-look-eyewear',
+    featuredProjectId: 'icams',
   },
   {
-    id: 'state-api',
+    id: 'backend-db',
     number: '02',
-    title: 'State, Caching &',
-    italicWord: 'APIs',
-    tag: 'Zustand · TanStack React Query · Axios · JWT & RBAC',
+    title: 'Backend APIs &',
+    italicWord: 'Databases',
+    tag: 'Node.js · Express.js · RESTful API · SQL Server · MySQL · MongoDB',
     summary:
-      'Architecting predictable client state alongside cached server state to eliminate redundant network calls, keep views responsive, and protect user/admin role boundaries.',
+      'Designing secure RESTful backend services, normalized database schemas, JWT authentication, and role-based access control ready for frontend integration.',
     deliverables: [
-      'TanStack React Query fetching & caching',
-      'Zustand global state & cart persistence',
+      'RESTful APIs with Node.js & Express.js',
       'JWT authentication & role-based access control',
-      'RESTful API integration with Axios',
+      'Database schema design & CRUD operations',
+      'SQL Server, MySQL & MongoDB integration',
     ],
-    featuredProjectId: 'ritual-management',
+    featuredProjectId: 'evelyn-beauty',
+  },
+  {
+    id: 'state-maps',
+    number: '03',
+    title: 'State, Caching &',
+    italicWord: 'Maps',
+    tag: 'Zustand · TanStack React Query · Vietmap GL JS · Protected Routes',
+    summary:
+      'Architecting predictable global state alongside cached API queries and interactive vector maps to deliver fluid, low-latency discovery experiences.',
+    deliverables: [
+      'TanStack React Query data fetching & caching',
+      'Zustand global state & auth lifecycle',
+      'Vietmap GL JS interactive location search',
+      'Protected routes & Axios API orchestration',
+    ],
+    featuredProjectId: 'juratifact',
   },
   {
     id: 'ui-forms',
-    number: '03',
+    number: '04',
     title: 'Responsive UI &',
     italicWord: 'Validation',
     tag: 'Tailwind CSS · shadcn/ui · React Hook Form · Zod',
     summary:
-      'Crafting responsive, accessible user interfaces across mobile and desktop screens, paired with schema-validated forms that handle real-world edge cases cleanly.',
+      'Crafting responsive user interfaces and role-based dashboards backed by reusable React components, protected routes, and type-safe schema validation.',
     deliverables: [
       'Tailwind CSS & shadcn/ui component systems',
-      'Mobile-first responsive layouts',
+      'Reusable UI patterns & protected routes',
       'React Hook Form + Zod schema validation',
-      'Search, filtering & admin management tables',
-    ],
-    featuredProjectId: 'true-look-eyewear',
-  },
-  {
-    id: 'maps-visuals',
-    number: '04',
-    title: 'Interactive Maps &',
-    italicWord: 'Discovery',
-    tag: 'Vietmap GL JS · Geolocation · C2C Marketplace UX',
-    summary:
-      'Integrating interactive vector mapping, user location displays, and spatial discovery features tailored for Vietnam-focused web platforms.',
-    deliverables: [
-      'Vietmap GL JS interactive map views',
-      'User geolocation & nearby search display',
-      'Synchronized list & map state updates',
-      'Cached location queries for fluid panning',
+      'Responsive dashboards across mobile & desktop',
     ],
     featuredProjectId: 'juratifact',
   },
@@ -118,7 +118,7 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({
     <section
       id="expertise"
       tabIndex={-1}
-      aria-label="Capabilities and Frontend Engineering Focus"
+      aria-label="Capabilities and Full-stack Engineering Focus"
       className="bg-transparent py-24 md:py-36 relative focus:outline-none"
     >
       <div className="max-w-[1240px] mx-auto px-6 md:px-12 lg:px-16">
@@ -131,15 +131,15 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({
             <FadeInUpItem className="flex items-center gap-3 mb-1">
               <span className="w-8 h-px bg-stroke" />
               <span className="text-xs font-mono text-muted uppercase tracking-[0.3em]">
-                03 / Capabilities &amp; Frontend Craft
+                03 / Capabilities &amp; Full-stack Craft
               </span>
             </FadeInUpItem>
             <FadeInUpItem
               as="h2"
               className="text-4xl sm:text-6xl md:text-7xl font-light tracking-tight text-text-primary leading-[0.95] max-w-2xl"
             >
-              How I build <span className="font-display italic">responsive</span>{' '}
-              interfaces
+              How I build <span className="font-display italic">scalable</span>{' '}
+              web apps
             </FadeInUpItem>
           </div>
 
@@ -302,7 +302,7 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({
                 </AnimatePresence>
               );
             }}
-            ariaLabel="Frontend Engineering Capabilities"
+            ariaLabel="Full-stack Engineering Capabilities"
           />
         </motion.div>
       </div>

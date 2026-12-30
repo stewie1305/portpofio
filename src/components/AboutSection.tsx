@@ -31,27 +31,27 @@ interface AboutSectionProps {
 
 const STATS_DATA = [
   {
-    value: '2023–26',
-    label: 'FPT University',
-    detail: 'Major in Information Systems · Ho Chi Minh City',
+    value: '3.0',
+    label: 'GPA / 4.0 · FPTU',
+    detail: 'Information Systems (2023–2026) · Ho Chi Minh City',
     expId: 'fpt-university',
   },
   {
     value: String(PROJECTS.length).padStart(2, '0'),
-    label: 'Core Web Projects',
-    detail: 'Juratifact Marketplace, Ritual Management & True Look Eyewear',
+    label: 'Full-stack Projects',
+    detail: 'ICAMS, Evelyn Beauty & Juratifact Marketplace',
     targetSection: '#work',
   },
   {
-    value: PROFILE_DATA.ielts,
-    label: 'IELTS Band',
-    detail: 'English communication & technical documentation readiness',
-    expId: 'fpt-university',
+    value: 'Top 100',
+    label: "MoMo Tech Contest '26",
+    detail: 'Student Track recognition with ICAMS AI Meeting Minutes',
+    expId: 'exp-icams',
   },
   {
-    value: 'HCMC',
-    label: 'Thu Duc City, HCMC',
-    detail: 'Ready for Full-Time Frontend Developer opportunities',
+    value: PROFILE_DATA.ielts,
+    label: 'IELTS Band · HCMC',
+    detail: 'English readiness · Open to Full-stack Developer roles',
     targetSection: '#contact',
   },
 ];
@@ -183,7 +183,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               as="h2"
               className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-text-primary leading-[0.98]"
             >
-              Building interfaces with{' '}
+              Building scalable apps with{' '}
               <span className="font-display italic">clarity</span> &amp;{' '}
               <span className="font-display italic">precision</span>
             </FadeInUpItem>

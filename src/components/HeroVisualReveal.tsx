@@ -3,9 +3,13 @@ import { PROFILE_DATA } from '../data/portfolioData';
 
 interface HeroVisualRevealProps {
   isDark: boolean;
+  compact?: boolean;
 }
 
-export const HeroVisualReveal: React.FC<HeroVisualRevealProps> = ({ isDark }) => {
+export const HeroVisualReveal: React.FC<HeroVisualRevealProps> = ({
+  isDark,
+  compact = false,
+}) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const blueprintLayerRef = useRef<HTMLDivElement | null>(null);
   const lensRingRef = useRef<HTMLDivElement | null>(null);
@@ -128,15 +132,23 @@ export const HeroVisualReveal: React.FC<HeroVisualRevealProps> = ({ isDark }) =>
   };
 
   return (
-    <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[430px] mx-auto select-none">
+    <div
+      className={`relative select-none ${
+        compact
+          ? 'w-[138px] sm:w-[156px] shrink-0'
+          : 'w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[430px] mx-auto'
+      }`}
+    >
       {/* Ambient studio halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-[2.5rem] blur-3xl opacity-50 transition-opacity duration-500"
+        className={`pointer-events-none absolute rounded-[2.5rem] blur-3xl opacity-50 transition-opacity duration-500 ${
+          compact ? '-inset-3' : '-inset-6'
+        }`}
         style={{
           background: isDark
-            ? 'radial-gradient(circle at 50% 40%, rgba(137, 170, 204, 0.22), rgba(97, 220, 163, 0.08) 45%, transparent 75%)'
-            : 'radial-gradient(circle at 50% 40%, rgba(53, 114, 176, 0.16), rgba(15, 159, 110, 0.06) 45%, transparent 75%)',
+            ? 'radial-gradient(circle at 50% 40%, rgba(137, 170, 204, 0.24), rgba(249, 115, 22, 0.1) 45%, transparent 75%)'
+            : 'radial-gradient(circle at 50% 40%, rgba(53, 114, 176, 0.18), rgba(234, 88, 12, 0.08) 45%, transparent 75%)',
         }}
       />
 
@@ -146,7 +158,7 @@ export const HeroVisualReveal: React.FC<HeroVisualRevealProps> = ({ isDark }) =>
         role="button"
         tabIndex={0}
         aria-pressed={isLockedBlueprint}
-        aria-label="Nguyen Minh Hoang studio portrait. Move cursor over the photo to reveal the graphite pencil sketch, or click/press Enter to toggle full graphite view."
+        aria-label="Nguyen Minh Hoang portrait. Move cursor over the photo to reveal the graphite sketch, or click/press Enter to toggle full graphite view."
         onPointerEnter={(e) => {
           setIsHovered(true);
           updatePointer(e.clientX, e.clientY);
@@ -159,6 +171,7 @@ export const HeroVisualReveal: React.FC<HeroVisualRevealProps> = ({ isDark }) =>
           setIsHovered(false);
         }}
         onClick={(e) => {
+          e.stopPropagation();
           updatePointer(e.clientX, e.clientY);
           setIsLockedBlueprint((prev) => !prev);
         }}
@@ -168,14 +181,16 @@ export const HeroVisualReveal: React.FC<HeroVisualRevealProps> = ({ isDark }) =>
             setIsLockedBlueprint((prev) => !prev);
           }
         }}
-        className="group relative aspect-[3/4] w-full rounded-[2rem] border border-stroke/90 hover:border-[#89AACC]/60 focus-visible:border-[#89AACC] bg-surface/85 backdrop-blur-md overflow-hidden shadow-2xl cursor-crosshair transition-colors duration-300 will-change-transform focus:outline-none"
+        className={`group relative aspect-[3/4] w-full border border-stroke/90 hover:border-[#89AACC]/60 focus-visible:border-[#89AACC] bg-surface/85 backdrop-blur-md overflow-hidden shadow-2xl cursor-crosshair transition-colors duration-300 will-change-transform focus:outline-none ${
+          compact ? 'rounded-2xl' : 'rounded-[2rem]'
+        }`}
       >
-        {/* Base Layer: Natural Studio Portrait */}
+        {/* Base Layer: Portrait */}
         <img
           src="/images/portrait-studio.jpg"
-          alt="Nguyen Minh Hoang studio portrait"
+          alt="Nguyen Minh Hoang portrait"
           draggable={false}
-          className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-[47%_42%] scale-[1.12] origin-[47%_42%] pointer-events-none"
         />
 
         {/* Graphite Sketch Reveal Layer */}
@@ -188,7 +203,7 @@ export const HeroVisualReveal: React.FC<HeroVisualRevealProps> = ({ isDark }) =>
             src="/images/portrait-graphite.jpg"
             alt=""
             draggable={false}
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-[47%_42%] scale-[1.12] origin-[47%_42%] contrast-125"
           />
         </div>
 
@@ -204,33 +219,57 @@ export const HeroVisualReveal: React.FC<HeroVisualRevealProps> = ({ isDark }) =>
         />
 
         {/* Top Scrim & Index */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/65 to-transparent" />
-        <div className="pointer-events-none absolute top-4 left-5 right-5 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-white/80">
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/65 to-transparent ${
+            compact ? 'h-12' : 'h-20'
+          }`}
+        />
+        <div
+          className={`pointer-events-none absolute flex items-center justify-between font-mono uppercase text-white/85 ${
+            compact
+              ? 'top-2.5 left-3 right-3 text-[8px] tracking-[0.14em]'
+              : 'top-4 left-5 right-5 text-[10px] tracking-[0.2em]'
+          }`}
+        >
           <span>@{PROFILE_DATA.handle}</span>
-          <span className="text-[#89AACC]">00 · PORTRAIT</span>
+          <span className="text-[#89AACC]">{compact ? '#13' : '00 · PORTRAIT'}</span>
         </div>
 
         {/* Bottom Scrim & Interactive Status */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-5 bottom-4 space-y-2">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-            <span className="inline-flex items-center gap-1.5 text-[#F5F5F5]/95 uppercase tracking-wider">
+        <div
+          className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent ${
+            compact ? 'h-16' : 'h-32'
+          }`}
+        />
+        {compact ? (
+          <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between text-[9px] font-mono text-white/90">
+            <span className="inline-flex items-center gap-1 uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-[#61dca3]" />
-              {isLockedBlueprint
-                ? 'Graphite Mode · Locked'
-                : isHovered
-                  ? 'Sketch Reveal Active'
-                  : 'Hover for Graphite'}
+              {isLockedBlueprint ? 'Graphite' : 'Portrait'}
             </span>
-            <span className="text-[#89AACC] tracking-wider">
-              {isLockedBlueprint ? 'Click to reset' : 'Click to lock'}
-            </span>
+            <span className="text-[#89AACC]">FPTU</span>
           </div>
-          <div className="flex items-center justify-between text-[10px] font-mono text-white/60 border-t border-white/10 pt-2">
-            <span>REACT · TS · TAILWIND</span>
-            <span>FPTU · HCMC</span>
+        ) : (
+          <div className="pointer-events-none absolute inset-x-5 bottom-4 space-y-2">
+            <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+              <span className="inline-flex items-center gap-1.5 text-[#F5F5F5]/95 uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#61dca3]" />
+                {isLockedBlueprint
+                  ? 'Graphite Mode · Locked'
+                  : isHovered
+                    ? 'Sketch Reveal Active'
+                    : 'Hover for Graphite'}
+              </span>
+              <span className="text-[#89AACC] tracking-wider">
+                {isLockedBlueprint ? 'Click to reset' : 'Click to lock'}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-[10px] font-mono text-white/60 border-t border-white/10 pt-2">
+              <span>REACT · TS · NODE · EXPRESS</span>
+              <span>FPTU · HCMC</span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

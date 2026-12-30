@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import {
   ArrowUpRight,
+  ExternalLink,
   LayoutGrid,
   List,
 } from 'lucide-react';
@@ -34,9 +35,9 @@ interface ProjectsSectionProps {
 
 const CATEGORIES: ProjectCategory[] = [
   'All',
+  'AI & Collaboration',
+  'Backend & API',
   'Marketplace & Maps',
-  'RBAC & Admin',
-  'E-Commerce',
 ];
 
 interface BentoProjectCardProps {
@@ -110,7 +111,7 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
       ref={cardRef}
       tabIndex={0}
       role="button"
-      aria-label={`${project.name} — ${project.category} (${project.period}). Press Enter to inspect case study and architecture patterns.`}
+      aria-label={`${project.name} — ${project.category} (${project.period}). Press Enter to inspect case study.`}
       initial={{ opacity: 0, y: 32, scale: 0.94, filter: 'blur(8px)' }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
       whileHover={{ y: -6, scale: 1.012, transition: HOVER_SPRING_CONFIG }}
@@ -158,7 +159,7 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
       <div
         className={`relative w-full overflow-hidden bg-bg ${
           spanClass.includes('md:col-span-12')
-            ? 'aspect-[16/9] md:aspect-[21/9]'
+            ? 'aspect-[16/10] md:aspect-[16/9]'
             : 'aspect-[16/10]'
         }`}
       >
@@ -171,14 +172,20 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
         <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-black/80 via-black/40 to-transparent pointer-events-none" />
         <div className="absolute bottom-0 inset-x-0 h-12 bg-gradient-to-t from-surface/75 to-transparent pointer-events-none" />
 
-        <div className="absolute top-4 inset-x-5 flex items-center justify-between text-xs font-mono text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] z-10">
+        <div className="absolute top-4 inset-x-5 flex items-center justify-between gap-2 text-xs font-mono text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] z-10">
           <span>
             {project.number} · {project.category} · {project.period}
           </span>
-          {isKeyboardFocused && (
+          {isKeyboardFocused ? (
             <span className="px-2 py-0.5 rounded-full bg-black/80 border border-[#89AACC] text-[10px] text-[#c8e0f8]">
               ↵ Enter to Inspect
             </span>
+          ) : (
+            project.badge && (
+              <span className="px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-[#61dca3]/50 text-[10px] text-[#61dca3]">
+                {project.badge}
+              </span>
+            )
           )}
         </div>
 
@@ -198,7 +205,7 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
             }`}
           >
             <div className="bg-bg text-text-primary rounded-full px-6 py-2.5 text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
-              <span>Inspect Case Study &amp; Patterns</span>
+              <span>Inspect Case Study</span>
               <span className="font-mono text-[11px] text-accent-ink">↵ Enter</span>
               <ArrowUpRight className="w-4 h-4 text-accent-ink" />
             </div>
@@ -236,6 +243,20 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
                 className="flex items-center gap-2"
                 onClick={(e) => e.stopPropagation()}
               >
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Open ${project.name} Live Demo`}
+                    aria-label={`Open ${project.name} live site`}
+                    className="h-8 px-3 rounded-full bg-bg border border-[#61dca3]/45 hover:border-[#61dca3] text-[11px] font-mono text-[#61dca3] inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#61dca3]" />
+                    <span>Live</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
                 <a
                   href={project.githubUrl}
                   target="_blank"
@@ -397,7 +418,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <kbd className="font-mono text-xs px-1.5 py-0.5 rounded bg-surface border border-stroke text-text-primary">
                 Enter
               </kbd>{' '}
-              to inspect key responsibilities, UI flows, and frontend patterns.
+              to inspect key responsibilities, API integrations, and project details.
             </FadeInUpItem>
           </div>
 
@@ -568,6 +589,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       <span className="hidden sm:inline-block text-xs font-mono text-muted mr-1">
                         {project.period}
                       </span>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open live site for ${project.name}`}
+                          className="h-9 px-3 rounded-full bg-surface border border-[#61dca3]/45 hover:border-[#61dca3] inline-flex items-center gap-1.5 text-[11px] font-mono text-[#61dca3] transition-colors"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#61dca3]" />
+                          <span>Live</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                       <a
                         href={project.githubUrl}
                         target="_blank"

@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
-import { LetterGlitch } from './LetterGlitch';
+import { BasketballCourtHero } from './BasketballCourtHero';
 import { HeroVisualReveal } from './HeroVisualReveal';
 import { Magnetic } from './Magnetic';
 import { useSmoothScroll } from './smoothScrollContext';
@@ -110,11 +110,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       passTl
         .to(
-          '.hero-glitch-stage',
+          '.hero-court-stage',
           {
-            yPercent: 18,
-            scale: 1.05,
-            opacity: 0.18,
+            yPercent: 10,
+            opacity: 0.28,
             ease: 'none',
           },
           0
@@ -570,81 +569,71 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </AnimatePresence>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero Section — Interactive Basketball Court Arena */}
       <section
         id="home"
         ref={heroRef}
         tabIndex={-1}
-        aria-label="Hero and Introduction"
-        className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-24 focus:outline-none"
+        aria-label="Hero and Interactive Basketball Court"
+        className="relative min-h-screen w-full flex flex-col justify-between lg:justify-center overflow-hidden px-6 pt-28 pb-10 lg:pb-24 focus:outline-none"
       >
-        {/* Interactive WebGL2 LetterGlitch Backdrop */}
+        {/* Full-Bleed Interactive Basketball Court Canvas */}
         <div
-          className="hero-glitch-stage absolute inset-0 z-[1] will-change-transform bg-transparent"
+          className="hero-court-stage absolute inset-0 z-[1] will-change-transform bg-transparent"
           style={{ width: '100%', height: '100%' }}
         >
-          <LetterGlitch
-            glitchColors={
-              isDark ? ['#ffffff', '#61dca3', '#89aacc'] : ['#1e293b', '#0d7a55', '#1f568d']
-            }
-            glitchAmount={0.48}
-            speed={1}
-            flow={0.5}
-            clickEffect="tear"
-            baseColor={isDark ? '#ffffff' : '#1e293b'}
-            fontSize={14}
-            spacing={0.6}
-            density={0.9}
-            baseOpacity={isDark ? 0.16 : 0.11}
-            smooth
-            edgeFade={0.08}
-            centerFade={0.48}
-            interactive
-            cursorRadius={140}
-            intro
-            lightMode={!isDark}
-          />
+          <BasketballCourtHero isDark={isDark} />
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 h-56 bg-gradient-to-t from-bg via-bg/80 to-transparent pointer-events-none z-[2]" />
+        {/* Subtle bottom edge seam fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-bg via-bg/45 to-transparent pointer-events-none z-[2]" />
         <div
           aria-hidden="true"
           className="hero-passthrough-beam absolute bottom-0 inset-x-0 h-[2px] pointer-events-none z-[3] origin-center"
           style={{
             background:
-              'linear-gradient(90deg, transparent 0%, rgba(97, 220, 163, 0.45) 25%, rgba(255, 255, 255, 0.9) 50%, rgba(137, 170, 204, 0.55) 75%, transparent 100%)',
-            boxShadow: '0 0 24px rgba(97, 220, 163, 0.45)',
+              'linear-gradient(90deg, transparent 0%, rgba(249, 115, 22, 0.5) 25%, rgba(255, 255, 255, 0.9) 50%, rgba(137, 170, 204, 0.55) 75%, transparent 100%)',
+            boxShadow: '0 0 24px rgba(249, 115, 22, 0.35)',
           }}
         />
 
-        <div className="hero-center-stage relative z-10 max-w-[1240px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center will-change-transform">
-          {/* Left Column */}
-          <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
-            <p className="blur-in text-xs font-mono font-medium text-accent-ink uppercase tracking-[0.26em] mb-5 inline-flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>PORTFOLIO &apos;26 · @{PROFILE_DATA.handle.toUpperCase()}</span>
-            </p>
+        <div className="hero-center-stage pointer-events-none relative z-10 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center will-change-transform">
+          {/* Left Column: Portrait + Identity + Actions */}
+          <div className="lg:col-span-7 xl:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
+            {/* Compact Interactive Portrait + Headline Lockup */}
+            <div className="flex flex-col sm:flex-row items-center lg:items-end gap-5 sm:gap-6 mb-6">
+              <div className="blur-in pointer-events-auto">
+                <HeroVisualReveal isDark={isDark} compact />
+              </div>
 
-            <h1 className="name-reveal text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] font-display italic leading-[0.94] tracking-tight text-text-primary mb-5">
-              {PROFILE_DATA.fullName}
-            </h1>
+              <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+                <p className="blur-in text-[11px] font-mono font-medium text-accent-ink uppercase tracking-[0.24em] mb-3 inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                  <span>PORTFOLIO &apos;26 · @{PROFILE_DATA.handle.toUpperCase()}</span>
+                </p>
 
-            <p className="blur-in text-lg sm:text-xl md:text-2xl text-muted font-normal mb-5">
-              {/^[AEIOU]/i.test(ROLES[roleIndex]) ? 'An' : 'A'}{' '}
-              <span
-                key={roleIndex}
-                className="font-display italic text-2xl sm:text-3xl md:text-4xl text-text-primary animate-role-fade-in inline-block px-1"
-              >
-                {ROLES[roleIndex]}
-              </span>{' '}
-              based in Thu Duc City, HCMC.
-            </p>
+                <h1 className="name-reveal text-4xl sm:text-5xl md:text-6xl xl:text-[4.4rem] font-display italic leading-[0.94] tracking-tight text-text-primary mb-3">
+                  {PROFILE_DATA.fullName}
+                </h1>
 
-            <p className="blur-in text-sm md:text-base text-muted max-w-xl mb-9 leading-relaxed">
+                <p className="blur-in text-base sm:text-lg md:text-xl text-muted font-normal">
+                  {/^[AEIOU]/i.test(ROLES[roleIndex]) ? 'An' : 'A'}{' '}
+                  <span
+                    key={roleIndex}
+                    className="font-display italic text-xl sm:text-2xl md:text-3xl text-text-primary animate-role-fade-in inline-block px-1"
+                  >
+                    {ROLES[roleIndex]}
+                  </span>{' '}
+                  in {PROFILE_DATA.locationShort}.
+                </p>
+              </div>
+            </div>
+
+            <p className="blur-in text-sm md:text-base text-muted max-w-xl mb-7 leading-relaxed">
               {PROFILE_DATA.heroTagline}
             </p>
 
-            <div className="blur-in inline-flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-8">
+            <div className="blur-in pointer-events-auto inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-7">
               <Magnetic strength={0.4}>
                 <a
                   href="#work"
@@ -655,7 +644,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   className="group relative inline-block rounded-full p-[2px] transition-transform duration-300 hover:scale-105"
                 >
                   <span className="absolute inset-0 rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="relative block rounded-full bg-text-primary text-bg group-hover:bg-bg group-hover:text-text-primary text-sm font-medium px-6 sm:px-7 py-3.5 transition-colors duration-300 whitespace-nowrap">
+                  <span className="relative block rounded-full bg-text-primary text-bg group-hover:bg-bg group-hover:text-text-primary text-sm font-medium px-6 py-3 transition-colors duration-300 whitespace-nowrap">
                     See Works
                   </span>
                 </a>
@@ -672,7 +661,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 >
                   <span className="absolute inset-0 rounded-full bg-stroke group-hover:opacity-0 transition-opacity duration-300" />
                   <span className="absolute inset-0 rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="relative block rounded-full bg-surface text-text-primary text-sm font-medium px-6 sm:px-7 py-3.5 transition-colors duration-300 whitespace-nowrap">
+                  <span className="relative block rounded-full bg-surface/90 backdrop-blur-sm text-text-primary text-sm font-medium px-6 py-3 transition-colors duration-300 whitespace-nowrap">
                     Explore Tech Stack
                   </span>
                 </a>
@@ -686,14 +675,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 >
                   <span className="absolute inset-0 rounded-full bg-stroke group-hover:opacity-0 transition-opacity duration-300" />
                   <span className="absolute inset-0 rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="relative block rounded-full bg-bg text-text-primary text-sm font-medium px-6 sm:px-7 py-3.5 transition-colors duration-300 whitespace-nowrap">
+                  <span className="relative block rounded-full bg-bg/90 backdrop-blur-sm text-text-primary text-sm font-medium px-6 py-3 transition-colors duration-300 whitespace-nowrap">
                     Reach out...
                   </span>
                 </button>
               </Magnetic>
             </div>
 
-            <div className="blur-in flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs font-medium text-muted">
+            <div className="blur-in pointer-events-auto flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs font-medium text-muted">
               <Magnetic strength={0.25}>
                 <a
                   href={PROFILE_DATA.socials.github}
@@ -702,6 +691,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   className="hover:text-text-primary transition-colors inline-block py-1"
                 >
                   GitHub ↗
+                </a>
+              </Magnetic>
+              <span aria-hidden="true">·</span>
+              <Magnetic strength={0.25}>
+                <a
+                  href={PROFILE_DATA.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-text-primary transition-colors inline-block py-1 font-mono"
+                >
+                  {PROFILE_DATA.websiteDisplay} ↗
                 </a>
               </Magnetic>
               <span aria-hidden="true">·</span>
@@ -736,18 +736,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Interactive Architectural Studio / Blueprint Reveal */}
-          <div className="blur-in lg:col-span-5 flex justify-center lg:justify-end">
-            <HeroVisualReveal isDark={isDark} />
-          </div>
+          {/* Right Column: Open Interactive Court Shooting Lane */}
+          <div
+            aria-hidden="true"
+            className="lg:col-span-5 xl:col-span-6 h-[340px] lg:h-[520px] pointer-events-none"
+          />
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+        <div className="pointer-events-none absolute bottom-4 lg:bottom-6 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2">
           <span className="text-[10px] font-mono text-muted uppercase tracking-[0.25em]">
             SCROLL
           </span>
-          <div className="w-px h-10 bg-stroke overflow-hidden relative">
+          <div className="w-px h-8 bg-stroke overflow-hidden relative">
             <div className="w-full h-1/2 accent-gradient animate-scroll-down" />
           </div>
         </div>

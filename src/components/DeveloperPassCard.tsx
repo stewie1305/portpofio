@@ -115,7 +115,7 @@ export const DeveloperPassCard: React.FC = () => {
                     src="/images/portrait-studio.jpg"
                     alt={PROFILE_DATA.fullName}
                     draggable={false}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-[47%_38%] scale-[1.5] origin-[47%_38%]"
                   />
                 </div>
               </div>
@@ -123,10 +123,10 @@ export const DeveloperPassCard: React.FC = () => {
                 {PROFILE_DATA.fullName}
               </h3>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#89AACC] mt-2">
-                Frontend Developer
+                Full-stack Developer
               </p>
               <p className="text-xs text-zinc-400 mt-1.5">
-                React.js · TypeScript · Tailwind CSS
+                React · TypeScript · Node.js · Express
               </p>
             </div>
 
@@ -134,7 +134,7 @@ export const DeveloperPassCard: React.FC = () => {
             <div className="relative z-20 border-t border-white/10 pt-3.5 flex items-center justify-between text-[10px] font-mono text-zinc-400">
               <span className="inline-flex items-center gap-1">
                 <MapPin className="w-3 h-3 text-[#89AACC]" />
-                THU DUC CITY, HCMC
+                HO CHI MINH CITY
               </span>
               <span className="inline-flex items-center gap-1 text-[#89AACC]">
                 <RotateCw className="w-3 h-3" />
@@ -165,7 +165,9 @@ export const DeveloperPassCard: React.FC = () => {
                   <GraduationCap className="w-3.5 h-3.5" />
                   <span>Education</span>
                 </div>
-                <p className="text-sm font-medium text-white">FPT University (2023–2026)</p>
+                <p className="text-sm font-medium text-white">
+                  FPT University (2023–2026) · GPA {PROFILE_DATA.gpa}
+                </p>
                 <p className="text-xs text-zinc-400">Major: Information Systems</p>
               </div>
 
@@ -174,20 +176,24 @@ export const DeveloperPassCard: React.FC = () => {
                   <Languages className="w-3.5 h-3.5" />
                   <span>English &amp; Core Stack</span>
                 </div>
-                <p className="text-sm font-medium text-white">IELTS Band {PROFILE_DATA.ielts}</p>
+                <p className="text-sm font-medium text-white">
+                  IELTS Band {PROFILE_DATA.ielts} · Top 100 MoMo Tech &apos;26
+                </p>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Zustand · TanStack Query · shadcn/ui · Vietmap GL JS · React Hook Form · Zod
+                  React · TypeScript · Node.js · Express.js · SQL Server · MySQL · MongoDB
                 </p>
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-black/35 p-3.5 font-mono text-[11px] text-zinc-300 space-y-1">
                 <div className="truncate">{PROFILE_DATA.email}</div>
-                <div className="text-zinc-400">{PROFILE_DATA.phone}</div>
+                <div className="text-zinc-400">
+                  {PROFILE_DATA.phone} · {PROFILE_DATA.websiteDisplay}
+                </div>
               </div>
             </div>
 
             <div className="border-t border-white/10 pt-3 flex items-center justify-between text-[10px] font-mono text-zinc-400">
-              <span>NH-2026-FE</span>
+              <span>NH-2026-FS</span>
               <span className="inline-flex items-center gap-1 text-[#89AACC]">
                 <RotateCw className="w-3 h-3" />
                 FRONT

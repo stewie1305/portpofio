@@ -114,7 +114,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       <div className="relative">
         <div className="flex items-end justify-between pb-6">
           <div className="hidden sm:block text-xs text-muted uppercase tracking-[0.25em]">
-            Loading Frontend Showcase
+            Loading Full-stack Showcase
           </div>
           <div className="ml-auto text-6xl md:text-8xl lg:text-9xl font-display text-text-primary tabular-nums leading-none tracking-tight">
             {String(count).padStart(3, '0')}

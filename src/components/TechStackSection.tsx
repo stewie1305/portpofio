@@ -10,6 +10,7 @@ import {
   FileCheck2,
   MapPin,
   Network,
+  Server,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -17,10 +18,14 @@ import {
 } from 'lucide-react';
 import {
   SiAxios,
+  SiExpress,
   SiGit,
   SiGithub,
   SiGithubcopilot,
   SiJavascript,
+  SiMongodb,
+  SiMysql,
+  SiNodedotjs,
   SiReact,
   SiReacthookform,
   SiReactquery,
@@ -42,6 +47,7 @@ interface TechStackSectionProps {
 
 type TechDiscipline =
   | 'Frontend & State'
+  | 'Backend & Databases'
   | 'UI/UX & Forms'
   | 'Maps & Architecture'
   | 'Tools & Workflow';
@@ -66,19 +72,19 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'Core Frontend',
     experience: 'SPA & Component Systems',
     usageSummary:
-      'Built modular single-page applications, interactive map views, role-gated dashboards, and shopping carts across all academic and personal web projects.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+      'Built modular web applications, AI meeting collaboration workspaces, and interactive C2C marketplace interfaces across ICAMS and Juratifact.',
+    projectIds: ['icams', 'juratifact'],
     featured: true,
   },
   {
     id: 'typescript',
     name: 'TypeScript',
     category: 'Frontend & State',
-    level: 'Core Frontend',
+    level: 'Core Language',
     experience: 'Type-Safe Engineering',
     usageSummary:
       'Strict interfaces for API payloads, RBAC permission boundaries, Zustand stores, and schema-inferred React Hook Form inputs.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+    projectIds: ['icams', 'juratifact'],
     featured: true,
   },
   {
@@ -86,10 +92,10 @@ const TECH_ITEMS: TechDetailItem[] = [
     name: 'JavaScript (ES6+)',
     category: 'Frontend & State',
     level: 'Core Foundation',
-    experience: 'Modern Web Runtime',
+    experience: 'Full-stack Runtime',
     usageSummary:
-      'Asynchronous API orchestration, clean immutable collection transforms, and interactive browser APIs powering responsive frontend experiences.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+      'Asynchronous API orchestration, clean immutable collection transforms, and modern browser/server runtimes powering frontend and backend workflows.',
+    projectIds: ['icams', 'evelyn-beauty', 'juratifact'],
   },
   {
     id: 'tanstack-query',
@@ -98,8 +104,8 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'Server State',
     experience: 'Fetching & Caching',
     usageSummary:
-      'Structured query keys, caching strategies, and stale-while-revalidate updates to minimize redundant API requests in Juratifact and Ritual Management App.',
-    projectIds: ['juratifact', 'ritual-management'],
+      'Structured query keys, caching strategies, and stale-while-revalidate updates to optimize API communication in Juratifact and ICAMS.',
+    projectIds: ['icams', 'juratifact'],
     featured: true,
   },
   {
@@ -109,8 +115,74 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'Global State',
     experience: 'Lightweight Stores',
     usageSummary:
-      'Predictable global client state for JWT authentication sessions in Juratifact and persistent shopping cart / order workflows in True Look Eyewear.',
-    projectIds: ['juratifact', 'true-look-eyewear'],
+      'Predictable global client state for JWT authentication sessions in Juratifact and collaborative meeting workspace state in ICAMS.',
+    projectIds: ['icams', 'juratifact'],
+    featured: true,
+  },
+
+  // Backend & Databases
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    category: 'Backend & Databases',
+    level: 'Core Backend',
+    experience: 'Server-Side Runtime',
+    usageSummary:
+      'Built secure e-commerce backend services in Evelyn Beauty handling authentication, product management, user operations, and frontend API integration.',
+    projectIds: ['evelyn-beauty'],
+    featured: true,
+  },
+  {
+    id: 'expressjs',
+    name: 'Express.js',
+    category: 'Backend & Databases',
+    level: 'Web Framework',
+    experience: 'RESTful Routing & Middleware',
+    usageSummary:
+      'Structured RESTful routes, JWT verification middleware, role-based access control, and CRUD controllers for Evelyn Beauty.',
+    projectIds: ['evelyn-beauty'],
+    featured: true,
+  },
+  {
+    id: 'restful-api',
+    name: 'RESTful API',
+    category: 'Backend & Databases',
+    level: 'API Architecture',
+    experience: 'Design & Integration',
+    usageSummary:
+      'Designed secure REST endpoints on the backend (Evelyn Beauty) and integrated transcript processing, voice verification, PDF export, and marketplace APIs on the frontend.',
+    projectIds: ['icams', 'evelyn-beauty', 'juratifact'],
+    featured: true,
+  },
+  {
+    id: 'sql-server',
+    name: 'SQL Server',
+    category: 'Backend & Databases',
+    level: 'Relational DB',
+    experience: 'Schema & Queries',
+    usageSummary:
+      'Relational schema design, normalized entities, constraints, and CRUD operations supporting information systems and transactional web platforms.',
+    projectIds: ['evelyn-beauty'],
+  },
+  {
+    id: 'mysql',
+    name: 'MySQL',
+    category: 'Backend & Databases',
+    level: 'Relational DB',
+    experience: 'Structured Data Modeling',
+    usageSummary:
+      'Relational table design, indexing, and structured query workflows for e-commerce catalog, user accounts, and order management.',
+    projectIds: ['evelyn-beauty'],
+  },
+  {
+    id: 'mongodb',
+    name: 'MongoDB',
+    category: 'Backend & Databases',
+    level: 'NoSQL DB',
+    experience: 'Document Modeling',
+    usageSummary:
+      'Flexible document schemas and CRUD pipelines integrated with Node.js and Express.js backend services.',
+    projectIds: ['evelyn-beauty'],
     featured: true,
   },
 
@@ -120,10 +192,10 @@ const TECH_ITEMS: TechDetailItem[] = [
     name: 'Tailwind CSS',
     category: 'UI/UX & Forms',
     level: 'Styling System',
-    experience: 'Responsive UI Design',
+    experience: 'Responsive Design',
     usageSummary:
-      'Utility-first responsive layouts, consistent spacing scales, and clean dark/light interfaces across storefronts, map explorers, and admin dashboards.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+      'Utility-first responsive layouts, consistent spacing scales, and adaptive interfaces across meeting dashboards and location-based marketplaces.',
+    projectIds: ['icams', 'juratifact'],
     featured: true,
   },
   {
@@ -133,8 +205,8 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'UI Primitives',
     experience: 'Accessible Components',
     usageSummary:
-      'Composable accessible dialogs, tables, dropdowns, and form controls customized for Ritual Management App and True Look Eyewear.',
-    projectIds: ['ritual-management', 'true-look-eyewear'],
+      'Composable accessible dialogs, tables, dropdowns, and form controls customized for ICAMS dashboards and Juratifact marketplace UI.',
+    projectIds: ['icams', 'juratifact'],
     featured: true,
   },
   {
@@ -144,9 +216,8 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'Form Architecture',
     experience: 'Performant Inputs',
     usageSummary:
-      'Uncontrolled, minimal-rerender form flows for marketplace item creation, JWT login/registration, and admin catalog management.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
-    featured: true,
+      'Uncontrolled, minimal-rerender form flows for marketplace item listings, recurring meeting scheduling, and JWT authentication.',
+    projectIds: ['icams', 'juratifact'],
   },
   {
     id: 'zod',
@@ -156,8 +227,7 @@ const TECH_ITEMS: TechDetailItem[] = [
     experience: 'Runtime + Static Types',
     usageSummary:
       'Declarative validation schemas paired with React Hook Form to guarantee clean user input and type-safe form submission payloads.',
-    projectIds: ['juratifact', 'ritual-management'],
-    featured: true,
+    projectIds: ['icams', 'juratifact'],
   },
 
   // Maps & Architecture
@@ -177,20 +247,21 @@ const TECH_ITEMS: TechDetailItem[] = [
     name: 'Component-Based Architecture',
     category: 'Maps & Architecture',
     level: 'Architecture',
-    experience: 'Reusable UI Patterns',
+    experience: 'Reusable UI',
     usageSummary:
-      'Feature-oriented folder structure, composable UI primitives, search/filter bars, and clean separation between server state and presentational components.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+      'Feature-oriented folder structure, composable UI primitives, and clean separation between server state and presentational components.',
+    projectIds: ['icams', 'juratifact'],
   },
   {
     id: 'jwt-rbac',
     name: 'JWT Auth & RBAC Flows',
     category: 'Maps & Architecture',
     level: 'Access Control',
-    experience: 'Users & Administrators',
+    experience: 'End-to-End Security',
     usageSummary:
-      'Client-side JWT token lifecycle handling, protected routing, and role-based interfaces separating regular users and admin panels.',
-    projectIds: ['juratifact', 'ritual-management'],
+      'Server-side JWT signing and role guards in Express.js (Evelyn Beauty) paired with protected routes and role-based dashboards on the frontend (ICAMS, Juratifact).',
+    projectIds: ['icams', 'evelyn-beauty', 'juratifact'],
+    featured: true,
   },
 
   // Tools & Workflow
@@ -202,7 +273,7 @@ const TECH_ITEMS: TechDetailItem[] = [
     experience: 'Fast HMR & Bundling',
     usageSummary:
       'Modern TypeScript + React development server and optimized production bundling across frontend projects.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+    projectIds: ['icams', 'juratifact'],
   },
   {
     id: 'react-router',
@@ -211,8 +282,8 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'Client Routing',
     experience: 'Nested & Protected Routes',
     usageSummary:
-      'Multi-view storefront routing, order tracking views, and role-protected admin dashboards.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+      'Multi-view meeting workspace navigation and protected routes for authenticated marketplace users and admins.',
+    projectIds: ['icams', 'juratifact'],
   },
   {
     id: 'axios',
@@ -221,8 +292,8 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'HTTP Client',
     experience: 'RESTful API Integration',
     usageSummary:
-      'Configured API instances, JWT bearer interceptors, and structured REST requests across marketplace, ritual, and e-commerce backends.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+      'Configured API instances, JWT bearer interceptors, and structured REST requests across ICAMS and Juratifact.',
+    projectIds: ['icams', 'juratifact'],
   },
   {
     id: 'git',
@@ -231,8 +302,8 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'Version Control',
     experience: 'Collaborative Workflows',
     usageSummary:
-      'Branching, pull request reviews, and repository management for solo and academic team engineering projects.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+      'Branching, pull request reviews, and repository management across solo and cross-functional frontend/backend team projects.',
+    projectIds: ['icams', 'evelyn-beauty', 'juratifact'],
   },
   {
     id: 'ai-tools',
@@ -241,13 +312,14 @@ const TECH_ITEMS: TechDetailItem[] = [
     level: 'AI-Assisted Dev',
     experience: 'Modern Productivity',
     usageSummary:
-      'Leveraging AI coding assistants thoughtfully to accelerate boilerplate scaffolding, refactoring, and UI iteration while keeping code clean and reviewable.',
-    projectIds: ['juratifact', 'ritual-management', 'true-look-eyewear'],
+      'Leveraging AI coding assistants thoughtfully to accelerate boilerplate scaffolding, refactoring, and UI/API iteration while keeping code clean and reviewable.',
+    projectIds: ['icams', 'evelyn-beauty', 'juratifact'],
   },
 ];
 
 const DISCIPLINES: TechDiscipline[] = [
   'Frontend & State',
+  'Backend & Databases',
   'UI/UX & Forms',
   'Maps & Architecture',
   'Tools & Workflow',
@@ -256,6 +328,7 @@ const DISCIPLINES: TechDiscipline[] = [
 const FILTER_TABS = [
   'Core Stack',
   'Frontend & State',
+  'Backend & Databases',
   'UI/UX & Forms',
   'Maps & Architecture',
   'Tools & Workflow',
@@ -274,6 +347,18 @@ const renderTechBrandIcon = (id: string, className = 'w-5 h-5') => {
       return <SiReactquery className={className} />;
     case 'zustand':
       return <Database className={className} />;
+    case 'nodejs':
+      return <SiNodedotjs className={className} />;
+    case 'expressjs':
+      return <SiExpress className={className} />;
+    case 'restful-api':
+      return <Server className={className} />;
+    case 'sql-server':
+      return <Database className={className} />;
+    case 'mysql':
+      return <SiMysql className={className} />;
+    case 'mongodb':
+      return <SiMongodb className={className} />;
     case 'tailwind':
       return <SiTailwindcss className={className} />;
     case 'shadcn':
@@ -324,6 +409,11 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
       { node: <SiReact />, title: 'React.js', href: 'https://react.dev', hoverColor: '#61dafb' },
       { node: <SiTypescript />, title: 'TypeScript', href: 'https://www.typescriptlang.org', hoverColor: '#3178c6' },
       { node: <SiJavascript />, title: 'JavaScript (ES6+)', href: 'https://developer.mozilla.org', hoverColor: '#f7df1e' },
+      { node: <SiNodedotjs />, title: 'Node.js', href: 'https://nodejs.org', hoverColor: '#339933' },
+      { node: <SiExpress />, title: 'Express.js', href: 'https://expressjs.com', hoverColor: monoHighContrast },
+      { node: <SiMysql />, title: 'MySQL', href: 'https://www.mysql.com', hoverColor: '#4479a1' },
+      { node: <SiMongodb />, title: 'MongoDB', href: 'https://www.mongodb.com', hoverColor: '#47a248' },
+      { node: <Database className="w-8 h-8" />, title: 'SQL Server', href: '#tech-stack', hoverColor: '#cc2927' },
       { node: <SiReactquery />, title: 'TanStack Query', href: 'https://tanstack.com/query', hoverColor: '#ff4154' },
       { node: <Database className="w-8 h-8" />, title: 'Zustand', href: 'https://zustand-demo.pmnd.rs', hoverColor: '#89aacc' },
       { node: <SiTailwindcss />, title: 'Tailwind CSS', href: 'https://tailwindcss.com', hoverColor: '#38bdf8' },
@@ -515,7 +605,7 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
           draggable
           intro
           className="text-text-primary"
-          ariaLabel="Frontend technologies and tools used in Nguyen Minh Hoang's projects"
+          ariaLabel="Full-stack technologies and tools used in Nguyen Minh Hoang's projects"
         />
       </motion.div>
 
@@ -545,8 +635,8 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
               as="p"
               className="text-sm text-muted max-w-md leading-relaxed"
             >
-              Browse each frontend discipline below and click any card to inspect
-              how that technology powers my projects.
+              Browse each frontend, backend, and database discipline below and
+              click any card to inspect how it powers my projects.
             </FadeInUpItem>
           </div>
         </StaggerContainer>
